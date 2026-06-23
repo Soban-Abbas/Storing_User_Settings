@@ -13,7 +13,8 @@ exports.postSetting = async (req, res, next) => {
                 const allUsersdata = JSON.parse(data);
                 console.log(allUsersdata)
 
-                let newuserId = allUsersdata.length + 1
+                let newuserId = allUsersdata.length 
+                newuserId=allUsersdata[newuserId-1].userId+1
 
                 let createNewSetting = new setting(newuserId, req.body.language, req.body.notification)
 
@@ -64,6 +65,7 @@ exports.postSetting = async (req, res, next) => {
 }
 
 exports.getSetting=async(req,res,next)=>{
+    console.log(req.params.userId)
 try {
     
 
@@ -92,4 +94,48 @@ for(let settings of AllSettings){
 }
 
 
+}
+exports.deleteSetting=(req,res,next)=>{
+  try {
+
+
+        fs.readFile(database, 'utf8', (err, data) => {
+            if (data) {
+                const AllSettings = JSON.parse(data);
+                const userId = Number(req.params.userId);
+                for (let settings of AllSettings) {
+                    if (settings.userId === userId) {
+                      let removeAtindex=  AllSettings.indexOf(settings)
+
+                      AllSettings.splice(removeAtindex,1);
+
+                      fs.writeFile(database,JSON.stringify(AllSettings),(err)=>{
+                        if(!err){
+
+                            res.status(200).json({
+                                message: "Setting removed Successfully"
+                            })
+                        }
+                      })
+
+
+
+                    }
+                }
+            }
+        })
+
+
+
+    } catch (error) {
+        next(error)
+    }
+
+
+
+
+}
+
+exports.updateSetting=async(req,res,next)=>{
+    console.log(req.params.userId);
 }

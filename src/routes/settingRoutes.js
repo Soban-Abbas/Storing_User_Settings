@@ -5,6 +5,8 @@ const { validateUser }=require("../middlewares/validateUser")
 const router=express.Router();
 router.post('/api/settings',validateInput,settingController.postSetting )
 router.get('/api/settings/:userId', validateUser,  settingController.getSetting )
+router.delete('/api/settings/:userId', validateUser,settingController.deleteSetting)
+router.put('/api/settings/:userId', validateUser, settingController.updateSetting)
 
 module.exports={
     settingRoutes:router
