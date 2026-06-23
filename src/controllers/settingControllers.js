@@ -1,9 +1,11 @@
 const setting = require("../models/settingModel")
 const fs = require("fs");
 const path = require("path");
+
+const database = path.join(__dirname, '../database.json');
 exports.postSetting = async (req, res, next) => {
     try {
-        const database = path.join(__dirname, '../database.json');
+       
         console.log(database);
 
         fs.readFile(database, 'utf-8', (err, data) => {
@@ -62,5 +64,32 @@ exports.postSetting = async (req, res, next) => {
 }
 
 exports.getSetting=async(req,res,next)=>{
+try {
+    
+
+    fs.readFile(database, 'utf8', (err, data) => {
+        if (data) {
+            const AllSettings = JSON.parse(data);
+const userId=Number(req.params.userId);
+for(let settings of AllSettings){
+    if(settings.userId===userId){
+        res.status(200).json({
+            message:"settings fetch successfully",
+            data:{
+                Language:settings.language,
+                notification: settings.enableNotification,
+            }
+        })
+    }
+}
+        }
+    })
+
+
+
+} catch (error) {
+    next(error)
+}
+
 
 }
