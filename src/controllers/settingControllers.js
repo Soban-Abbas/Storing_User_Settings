@@ -78,8 +78,11 @@ exports.getSetting = async (req, res, next) => {
                         res.status(200).json({
                             message: "settings fetch successfully",
                             data: {
+                                userid: settings.userId,
                                 Language: settings.language,
-                                notification: settings.enableNotification,
+                                notification: settings.notification,
+                                createdAt: settings.createdAt,
+                                updatedAt: settings.updatedAt
                             }
                         })
                     }
@@ -151,24 +154,24 @@ exports.updateSetting = async (req, res, next) => {
                     return setting.userId === Number(req.params.userId)
                 })
 
-                let updateUserData={
-                    userId:userData.userId,
-                    language: req.body.language || userData.language ,
-                    enableNotification:req.body.notification || userData.enableNotification,
-                    createdAt:userData.createdAt,
-                    updatedAt:new Date()
+                let updateUserData = {
+                    userId: userData.userId,
+                    language: req.body.language || userData.language,
+                    notification: req.body.notification || userData.notification,
+                    createdAt: userData.createdAt,
+                    updatedAt: new Date()
                 }
 
-                WholeData.splice(userDataIndex,1,updateUserData)
-                fs.writeFile(database,JSON.stringify(WholeData),(err)=>{
-                    if(!err){
+                WholeData.splice(userDataIndex, 1, updateUserData)
+                fs.writeFile(database, JSON.stringify(WholeData), (err) => {
+                    if (!err) {
                         res.status(200).json({
-                            message:"Setting Updated Successfully"
+                            message: "Setting Updated Successfully"
                         })
                     }
                 })
 
-                
+
             }
 
 

@@ -5,7 +5,7 @@ const {globalErrorMiddleware}=require("./middlewares/globalErrorHandlingMiddlewa
 const app=express();
 const bodyParser = require('body-parser')
 
-app.use(bodyParser.urlencoded())
+app.use(bodyParser.json())
 
 
 

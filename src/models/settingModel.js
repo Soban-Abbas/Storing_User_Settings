@@ -1,9 +1,9 @@
 class setting {
     
-    constructor(userId, language, enableNotification) {
+    constructor(userId, language, notification) {
     this.userId=userId
         this.language = language;
-        this.enableNotification = enableNotification;
+        this.notification = notification;
         this.createdAt = new Date();
         this.updatedAt = new Date();
 
