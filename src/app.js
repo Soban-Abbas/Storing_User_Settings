@@ -11,7 +11,11 @@ app.use(bodyParser.urlencoded())
 
 
 app.use(settingRoutes)
-
+app.use("/", async(req,res,next)=>{
+    res.status(404).json({
+        message:"Page not found"
+    })
+})
 app.use(globalErrorMiddleware)
 app.listen(appConfig.port,()=>{
     console.log("App is listening on 8080")
