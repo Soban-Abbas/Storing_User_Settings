@@ -5,7 +5,7 @@ const path = require("path");
 const database = path.join(__dirname, '../database.json');
 exports.postSetting = async (req, res, next) => {
     try {
-       
+
         console.log(database);
 
         fs.readFile(database, 'utf-8', (err, data) => {
@@ -13,8 +13,8 @@ exports.postSetting = async (req, res, next) => {
                 const allUsersdata = JSON.parse(data);
                 console.log(allUsersdata)
 
-                let newuserId = allUsersdata.length 
-                newuserId=allUsersdata[newuserId-1].userId+1
+                let newuserId = allUsersdata.length
+                newuserId = allUsersdata[newuserId - 1].userId + 1
 
                 let createNewSetting = new setting(newuserId, req.body.language, req.body.notification)
 
@@ -24,7 +24,7 @@ exports.postSetting = async (req, res, next) => {
                     if (!err) {
                         res.status(200).json({
                             message: "New Setting Saved Successfully",
-                            data:{
+                            data: {
                                 ...createNewSetting
                             }
                         })
@@ -48,7 +48,7 @@ exports.postSetting = async (req, res, next) => {
                     } else {
                         res.status(200).json({
                             message: "setting saved Successfully",
-                            data:{
+                            data: {
                                 ...usersetting
                             }
                         })
@@ -64,39 +64,9 @@ exports.postSetting = async (req, res, next) => {
     }
 }
 
-exports.getSetting=async(req,res,next)=>{
+exports.getSetting = async (req, res, next) => {
     console.log(req.params.userId)
-try {
-    
-
-    fs.readFile(database, 'utf8', (err, data) => {
-        if (data) {
-            const AllSettings = JSON.parse(data);
-const userId=Number(req.params.userId);
-for(let settings of AllSettings){
-    if(settings.userId===userId){
-        res.status(200).json({
-            message:"settings fetch successfully",
-            data:{
-                Language:settings.language,
-                notification: settings.enableNotification,
-            }
-        })
-    }
-}
-        }
-    })
-
-
-
-} catch (error) {
-    next(error)
-}
-
-
-}
-exports.deleteSetting=(req,res,next)=>{
-  try {
+    try {
 
 
         fs.readFile(database, 'utf8', (err, data) => {
@@ -105,18 +75,48 @@ exports.deleteSetting=(req,res,next)=>{
                 const userId = Number(req.params.userId);
                 for (let settings of AllSettings) {
                     if (settings.userId === userId) {
-                      let removeAtindex=  AllSettings.indexOf(settings)
+                        res.status(200).json({
+                            message: "settings fetch successfully",
+                            data: {
+                                Language: settings.language,
+                                notification: settings.enableNotification,
+                            }
+                        })
+                    }
+                }
+            }
+        })
 
-                      AllSettings.splice(removeAtindex,1);
 
-                      fs.writeFile(database,JSON.stringify(AllSettings),(err)=>{
-                        if(!err){
 
-                            res.status(200).json({
-                                message: "Setting removed Successfully"
-                            })
-                        }
-                      })
+    } catch (error) {
+        next(error)
+    }
+
+
+}
+exports.deleteSetting = (req, res, next) => {
+    try {
+
+
+        fs.readFile(database, 'utf8', (err, data) => {
+            if (data) {
+                const AllSettings = JSON.parse(data);
+                const userId = Number(req.params.userId);
+                for (let settings of AllSettings) {
+                    if (settings.userId === userId) {
+                        let removeAtindex = AllSettings.indexOf(settings)
+
+                        AllSettings.splice(removeAtindex, 1);
+
+                        fs.writeFile(database, JSON.stringify(AllSettings), (err) => {
+                            if (!err) {
+
+                                res.status(200).json({
+                                    message: "Setting removed Successfully"
+                                })
+                            }
+                        })
 
 
 
@@ -136,6 +136,49 @@ exports.deleteSetting=(req,res,next)=>{
 
 }
 
-exports.updateSetting=async(req,res,next)=>{
-    console.log(req.params.userId);
+exports.updateSetting = async (req, res, next) => {
+    console.log("hello")
+    try {
+
+        fs.readFile(database, "utf8", (err, data) => {
+            if (data) {
+                let WholeData = JSON.parse(data);
+                let userData = WholeData.find((setting) => {
+                    return setting.userId === Number(req.params.userId)
+                })
+
+                let userDataIndex = WholeData.findIndex((setting) => {
+                    return setting.userId === Number(req.params.userId)
+                })
+
+                let updateUserData={
+                    userId:userData.userId,
+                    language: req.body.language || userData.language ,
+                    enableNotification:req.body.notification || userData.enableNotification,
+                    createdAt:userData.createdAt,
+                    updatedAt:new Date()
+                }
+
+                WholeData.splice(userDataIndex,1,updateUserData)
+                fs.writeFile(database,JSON.stringify(WholeData),(err)=>{
+                    if(!err){
+                        res.status(200).json({
+                            message:"Setting Updated Successfully"
+                        })
+                    }
+                })
+
+                
+            }
+
+
+        })
+
+
+
+
+
+    } catch (error) {
+        next(error)
+    }
 }
