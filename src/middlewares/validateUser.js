@@ -21,16 +21,17 @@ exports.validateUser = async (req, res, next) => {
                 const userId = Number(req.params.userId)
 
 
-                let isUserExist = Allsettings.some((setting) => {
+                let isUserExist = Allsettings.find((setting) => {
                     return setting.userId === userId
                 })
                  
                 if (isUserExist) {
                      next()
+                     return
                 } else {
                     let error = {
                         status: 401,
-                        message: "User Not exist with this ID"
+                        error: "User Not exist with this ID"
                     }
                     next(error)
                 }

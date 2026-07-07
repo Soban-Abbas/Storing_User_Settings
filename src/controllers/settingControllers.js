@@ -6,6 +6,9 @@ const database = path.join(__dirname, '../database.json');
 exports.postSetting = async (req, res, next) => {
     try {
 
+
+        const language=req.body.language.trim()
+        const notification=req.body.notification.trim()
         console.log(database);
 
         fs.readFile(database, 'utf-8', (err, data) => {
@@ -16,13 +19,13 @@ exports.postSetting = async (req, res, next) => {
                 let newuserId = allUsersdata.length
                 newuserId = allUsersdata[newuserId - 1].userId + 1
 
-                let createNewSetting = new setting(newuserId, req.body.language, req.body.notification)
+                let createNewSetting = new setting(newuserId, language, notification)
 
                 allUsersdata.push(createNewSetting);
 
                 fs.writeFile(database, JSON.stringify(allUsersdata), (err) => {
                     if (!err) {
-                        res.status(200).json({
+                        res.status(201).json({
                             message: "New Setting Saved Successfully",
                             data: {
                                 ...createNewSetting
@@ -36,7 +39,7 @@ exports.postSetting = async (req, res, next) => {
             else {
 
                 let userId = 1;
-                const usersetting = new setting(userId, req.body.language, req.body.notification)
+                const usersetting = new setting(userId, language, notification)
 
                 let allUsersSetting = []
                 allUsersSetting.push(usersetting)
@@ -46,7 +49,7 @@ exports.postSetting = async (req, res, next) => {
                         err.message = "File not writen due to some server issue"
                         next(err)
                     } else {
-                        res.status(200).json({
+                        res.status(201).json({
                             message: "setting saved Successfully",
                             data: {
                                 ...usersetting

@@ -4,8 +4,25 @@ const {settingRoutes} =require("./routes/settingRoutes")
 const {globalErrorMiddleware}=require("./middlewares/globalErrorHandlingMiddleware")
 const app=express();
 const bodyParser = require('body-parser')
-
 app.use(bodyParser.json())
+
+app.use("/", async(req,res,next)=>{
+
+
+    const reqArrivalTime=new Date().toISOString();
+    const method=req.method;
+    
+    const  originalUrl=req.originalUrl
+
+    res.on("finish",()=>{
+        console.log(reqArrivalTime),
+        console.log(method),
+        console.log(originalUrl)
+    })
+
+
+next()
+})
 
 
 
@@ -13,7 +30,7 @@ app.use(bodyParser.json())
 app.use(settingRoutes)
 app.use("/", async(req,res,next)=>{
     res.status(404).json({
-        message:"Page not found"
+        error:"Page not found"
     })
 })
 app.use(globalErrorMiddleware)

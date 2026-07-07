@@ -5,8 +5,13 @@ const AcceptedLanguages = ["English", "Urdu", "Hindi", "Chinese"]
 const NotificationSettings = ["On", "Off"]
 
 exports.update_inputValidation=async(req,res , next)=>{
-    let language =capitalizeFirstLetter((req.body.language).toLowerCase());
-    let notifcation = capitalizeFirstLetter((req.body.notification).toLowerCase());
+
+    let language = (req.body.language).trim().toLowerCase()
+    let notification=(req.body.notification).trim().toLowerCase()
+
+
+     language =capitalizeFirstLetter(language);
+     notifcation = capitalizeFirstLetter(notification);
 
 if(!language && NotificationSettings.includes( notifcation)){
 return next()
@@ -22,7 +27,7 @@ else if( AcceptedLanguages.includes(language) && NotificationSettings.includes(n
 
 
 else{
-res.status(422).json({
+return res.status(422).json({
     message:"Enter Valid Inputs"
 })
 }
